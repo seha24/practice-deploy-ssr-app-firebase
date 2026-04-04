@@ -9,6 +9,6 @@ import { UsersComponent } from './users/users.component';
   standalone: true,
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
-  imports: [RouterOutlet, HeaderComponent, UsersComponent],
+  imports: [HeaderComponent, UsersComponent, RouterOutlet],
 })
 export class AppComponent {}

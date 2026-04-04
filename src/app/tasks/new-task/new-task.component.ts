@@ -1,6 +1,6 @@
 import { Component, inject, input, signal } from '@angular/core';
-import { CanDeactivateFn, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { CanDeactivateFn, Router, RouterLink } from '@angular/router';
 
 import { TasksService } from '../tasks.service';
 
@@ -13,15 +13,11 @@ import { TasksService } from '../tasks.service';
 })
 export class NewTaskComponent {
   userId = input.required<string>();
-
   enteredTitle = signal('');
   enteredSummary = signal('');
   enteredDate = signal('');
-
   submitted = false;
-
   private tasksService = inject(TasksService);
-
   private router = inject(Router);
 
   onSubmit() {
@@ -31,9 +27,8 @@ export class NewTaskComponent {
         summary: this.enteredSummary(),
         date: this.enteredDate(),
       },
-      this.userId(),
+      this.userId()
     );
-
     this.submitted = true;
 
     this.router.navigate(['/users', this.userId(), 'tasks'], {
@@ -42,20 +37,12 @@ export class NewTaskComponent {
   }
 }
 
-export const canLeaveEditedPage: CanDeactivateFn<NewTaskComponent> = (
-  component,
-) => {
+export const canLeaveEditPage: CanDeactivateFn<NewTaskComponent> = (component) => {
   if (component.submitted) {
     return true;
   }
-
-  if (
-    component.enteredDate() ||
-    component.enteredSummary() ||
-    component.enteredTitle()
-  ) {
-    return window.confirm('Do you really want to leave');
+  if (component.enteredTitle() || component.enteredDate() || component.enteredSummary()) {
+    return window.confirm('Do you really want to leave? You will lose the entered data.')
   }
-
   return true;
-};
+}
